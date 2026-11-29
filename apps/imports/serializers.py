@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from apps.imports.models import ImportBatch
+
 
 class ExcelImportSerializer(serializers.Serializer):
     file = serializers.FileField()
@@ -11,3 +13,9 @@ class ExcelImportSerializer(serializers.Serializer):
             )
 
         return value
+
+
+class ImportBatchSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ImportBatch
+        fields = "__all__"

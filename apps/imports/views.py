@@ -2,11 +2,15 @@ from rest_framework import status
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.viewsets import ReadOnlyModelViewSet
 
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiTypes
 
 from .serializers import ExcelImportSerializer
 from .services.import_service import ImportService
+
+from apps.imports.models import ImportBatch
+from apps.imports.serializers import ImportBatchSerializer
 
 from apps.imports.exceptions import IdempotencyConflictError
 
@@ -71,3 +75,8 @@ class ExcelImportView(APIView):
             },
             response_status,
         )
+
+
+class ImportBatchViewSet(ReadOnlyModelViewSet):
+    queryset = ImportBatch.objects.all()
+    serializer_class = ImportBatchSerializer

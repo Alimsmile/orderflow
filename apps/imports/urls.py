@@ -1,9 +1,15 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
-from .views import ExcelImportView
+from .views import ExcelImportView, ImportBatchViewSet
 
-app_name = 'imports'
+
+app_name = "imports"
+
+router = DefaultRouter()
+router.register("", ImportBatchViewSet, basename="import-batch")
 
 urlpatterns = [
-    path('imports/upload/', ExcelImportView.as_view(), name='upload'),
+    path("upload/", ExcelImportView.as_view(), name="upload"),
+    path("", include(router.urls)),
 ]
