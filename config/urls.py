@@ -27,6 +27,10 @@ urlpatterns = [
         "api/v1/orders/",
         include(("apps.orders.urls", "orders"), namespace="v1"),
     ),
+    path(
+        "api/v1/analytics/",
+        include(("apps.analytics.urls", "analytics"), namespace="v1"),
+    ),
 
     # Swagger UI
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
