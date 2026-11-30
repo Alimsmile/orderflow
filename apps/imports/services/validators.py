@@ -3,6 +3,8 @@ from collections.abc import Callable
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
+from apps.imports.utils import normalize_date
+
 
 def validate_identifier(value: object) -> bool:
     """Проверяет числовой идентификатор."""
@@ -145,6 +147,29 @@ def validate_rows(rows: list[object]) -> None:
     if errors:
         raise ValueError("\n".join(errors))
 
+
+def validate_order_consistency(rows: list[object]) -> None:
+    order_data = {}
+    errors = []
+
+    for row_number, row in rows:
+        order_id = str(row["order_id"]).strip()
+        customer_id = str(row["customer_id"]).strip()
+        order_date = normalize_date(row["order_date"])
+
+        current = (customer_id, order_date)
+        previous = order_data.get(order_id)
+
+        if previous is None:
+            order_data[order_id] = current
+        elif previous != current:
+            errors.append(
+                f"Строка {row_number}: у заказа {order_id} "
+                "отличается покупатель или дата"
+            )
+
+    if errors:
+        raise ValueError("\n".join(errors))
+
     # TODO: Уточнить бизнес-правила:
-    # - Может ли один заказ содержать несколько покупателей?
     # - Может ли один товар повторяться в рамках одного заказа?

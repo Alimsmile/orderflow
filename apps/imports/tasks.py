@@ -5,7 +5,7 @@ from celery import shared_task
 from .models import ImportBatch
 
 from .services.excel_parser import parse_excel
-from .services.validators import validate_columns, validate_rows
+from .services.validators import validate_columns, validate_rows, validate_order_consistency
 
 
 @shared_task
@@ -33,6 +33,7 @@ def process_import_batch(batch_id: int) -> None:
         # Валидация
         validate_columns(headers)
         validate_rows(rows)
+        validate_order_consistency(rows)
 
         # Импорт
         ImportService.import_orders(batch, rows)
