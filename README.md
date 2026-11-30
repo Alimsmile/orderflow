@@ -2,6 +2,8 @@
 
 OrderFlow — backend-сервис для управления заказами. Проект предоставляет REST API для каталога товаров, клиентов и заказов, формирует аналитические отчёты и обрабатывает загрузки Excel в фоновых задачах Celery.
 
+**Быстрые ссылки:** [API-документация (Swagger)](http://localhost:8000/api/docs/) · [Админ-панель](http://localhost:8000/admin/)
+
 ## Возможности
 
 - Управление категориями и товарами.
@@ -113,9 +115,7 @@ uv run celery -A config worker -l info
 | Популярные товары | `/api/v1/analytics/top-products/` |
 | Отчёт по категориям | `/api/v1/analytics/categories/` |
 
-Интерактивная документация: `http://localhost:8000/api/docs/`  
-OpenAPI-схема: `http://localhost:8000/api/schema/`  
-Административная панель: `http://localhost:8000/admin/`
+OpenAPI-схема: `http://localhost:8000/api/schema/`
 
 Файл импорта отправляется на `/api/v1/imports/upload/` как `multipart/form-data`. Обработка выполняется Celery worker; состояние пакета можно проверить через API пакетов импорта.
 

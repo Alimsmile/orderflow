@@ -88,7 +88,7 @@ class ImportBatchViewSet(ReadOnlyModelViewSet):
 
     @extend_schema(
         operation_id="imports_batches_retrieve",
-        summary="Статус импорта",
+        summary="Карточка импорта",
         description="Возвращает данные задания импорта по его идентификатору.",
     )
     def retrieve(self, request, *args, **kwargs):
