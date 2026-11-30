@@ -78,5 +78,21 @@ class ExcelImportView(APIView):
 
 
 class ImportBatchViewSet(ReadOnlyModelViewSet):
+    @extend_schema(
+        operation_id="imports_batches_list",
+        summary="Список импортов",
+        description="Возвращает список всех заданий импорта Excel-файлов.",
+    )
+    def list(self, request, *args, **kwargs):
+        return super().list(request, *args, **kwargs)
+
+    @extend_schema(
+        operation_id="imports_batches_retrieve",
+        summary="Статус импорта",
+        description="Возвращает данные задания импорта по его идентификатору.",
+    )
+    def retrieve(self, request, *args, **kwargs):
+        return super().retrieve(request, *args, **kwargs)
+
     queryset = ImportBatch.objects.all()
     serializer_class = ImportBatchSerializer

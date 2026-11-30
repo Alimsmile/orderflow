@@ -15,6 +15,12 @@ from .serializers import (
 class SummaryView(GenericAPIView):
     serializer_class = SummarySerializer
 
+    @extend_schema(
+        operation_id="analytics_summary",
+        summary="Сводная аналитика",
+        description="Возвращает общие показатели по заказам, клиентам и товарам.",
+        responses=SummarySerializer,
+    )
     def get(self, request):
         data = services.get_summary()
 
@@ -24,6 +30,9 @@ class SummaryView(GenericAPIView):
 
 
 @extend_schema(
+    operation_id="analytics_top_products",
+    summary="Самые продаваемые товары",
+    description="Возвращает товары с наибольшим количеством продаж.",
     parameters=[
         OpenApiParameter(
             name="limit",
@@ -66,6 +75,12 @@ class TopProductsView(GenericAPIView):
 class CategoryReportView(GenericAPIView):
     serializer_class = CategoryReportResponseSerializer
 
+    @extend_schema(
+        operation_id="analytics_categories_report",
+        summary="Отчёт по категориям",
+        description="Возвращает агрегированные показатели продаж по категориям.",
+        responses=CategoryReportResponseSerializer,
+    )
     def get(self, request):
         data = services.get_category_report()
 
