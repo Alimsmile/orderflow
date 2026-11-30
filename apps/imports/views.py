@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.parsers import MultiPartParser, FormParser
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ReadOnlyModelViewSet
@@ -16,7 +16,7 @@ from apps.imports.exceptions import IdempotencyConflictError
 
 
 class ExcelImportView(APIView):
-    parser_classes = [MultiPartParser, FormParser]
+    parser_classes = [MultiPartParser]
 
     @extend_schema(
         summary='Загрузка Excel-файла',
