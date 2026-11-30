@@ -108,7 +108,19 @@ class ImportService:
             order_date = row["order_date"]
 
             if isinstance(order_date, datetime):
-                order_date = order_date.date()
+                pass
+            elif isinstance(order_date, str):
+                for date_format in ("%Y-%m-%d", "%d.%m.%Y"):
+                    try:
+                        order_date = datetime.strptime(
+                            order_date.strip(),
+                            date_format,
+                        )
+                        break
+                    except ValueError:
+                        continue
+                else:
+                    raise ValueError(f"Некорректная дата заказа: {order_date}")
 
             order, _ = Order.objects.update_or_create(
                 external_id=str(row["order_id"]).strip(),

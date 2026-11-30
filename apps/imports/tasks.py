@@ -12,12 +12,20 @@ from .services.validators import validate_columns, validate_rows
 def process_import_batch(batch_id):
     from .services.import_service import ImportService
 
-    batch = ImportBatch.objects.get(id=batch_id)
-
-    batch.status = ImportBatch.Status.PROCESSING
-    batch.save(update_fields=['status', 'updated_at'])
-
     try:
+        updated = ImportBatch.objects.filter(
+            id=batch_id,
+            status=ImportBatch.Status.PENDING,
+        ).update(
+            status=ImportBatch.Status.PROCESSING,
+            updated_at=timezone.now(),
+        )
+
+        if not updated:
+            return
+
+        batch = ImportBatch.objects.get(id=batch_id)
+
         # Чтение файла
         with batch.file.open("rb") as file:
             headers, rows = parse_excel(file)
@@ -25,8 +33,6 @@ def process_import_batch(batch_id):
         # Валидация
         validate_columns(headers)
         validate_rows(rows)
-
-        batch.total_rows = len(rows)
 
         # Импорт
         ImportService.import_orders(batch, rows)
