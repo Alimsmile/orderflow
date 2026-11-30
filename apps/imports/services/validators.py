@@ -1,9 +1,10 @@
 from collections import Counter
+from collections.abc import Callable
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
 
-def validate_identifier(value):
+def validate_identifier(value: object) -> bool:
     """Проверяет числовой идентификатор."""
     if isinstance(value, bool):
         return False
@@ -17,17 +18,17 @@ def validate_identifier(value):
     return False
 
 
-def validate_sku(value):
+def validate_sku(value: object) -> bool:
     """Проверяет артикул товара."""
     return isinstance(value, (str, int)) and bool(str(value).strip())
 
 
-def validate_text(value):
+def validate_text(value: object) -> bool:
     """Проверяет текстовое значение."""
     return isinstance(value, str) and bool(value.strip())
 
 
-def validate_date(value):
+def validate_date(value: object) -> bool:
     """Проверяет дату заказа."""
     if isinstance(value, (datetime, date)):
         return True
@@ -43,7 +44,7 @@ def validate_date(value):
     return False
 
 
-def validate_quantity(value):
+def validate_quantity(value: object) -> bool:
     """Количество должно быть целым числом больше нуля."""
     if isinstance(value, bool):
         return False
@@ -60,7 +61,7 @@ def validate_quantity(value):
     return False
 
 
-def validate_price(value):
+def validate_price(value: object) -> bool:
     """Цена должна быть числом не меньше нуля."""
     if isinstance(value, bool):
         return False
@@ -87,13 +88,13 @@ FIELD_VALIDATORS = {
 }
 
 
-def is_empty(value):
+def is_empty(value: object) -> bool:
     return value is None or (
         isinstance(value, str) and not value.strip()
     )
 
 
-def validate_columns(headers):
+def validate_columns(headers: list[object]) -> None:
     headers = [str(header).strip() if header is not None else "" for header in headers]
 
     # Проверяем наличие всех обязательных колонок.
@@ -119,7 +120,7 @@ def validate_columns(headers):
         )
 
 
-def validate_rows(rows):
+def validate_rows(rows: list[object]) -> None:
     if not rows:
         raise ValueError("Excel-файл не содержит данных")
 

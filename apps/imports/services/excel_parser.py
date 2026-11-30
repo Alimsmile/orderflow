@@ -1,10 +1,12 @@
+from django.core.files import File
+
 from zipfile import BadZipFile
 
 from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
 
-def parse_excel(file):
+def parse_excel(file: File) -> tuple[list[str], list[tuple]]:
     try:
         workbook = load_workbook(
             file,

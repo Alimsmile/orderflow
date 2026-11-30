@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.db import models
 
 from apps.customers.models import Customer
@@ -50,7 +52,7 @@ class OrderItem(models.Model):
         verbose_name_plural = "позиции заказа"
 
     @property
-    def subtotal(self):
+    def subtotal(self) -> Decimal:
         return self.quantity * self.price
 
     def __str__(self):

@@ -4,6 +4,7 @@ from django.db.models import (
     ExpressionWrapper,
     F,
     Sum,
+    QuerySet
 )
 
 from apps.orders.models import Order, OrderItem
@@ -17,7 +18,7 @@ ITEM_SUBTOTAL = ExpressionWrapper(
 )
 
 
-def get_summary():
+def get_summary() -> dict:
     order_stats = Order.objects.aggregate(
         total_orders=Count("id"),
         total_customers=Count("customer", distinct=True),
@@ -38,7 +39,7 @@ def get_summary():
     }
 
 
-def get_top_products(limit=10):
+def get_top_products(limit: int = 10) -> QuerySet:
     return (
         OrderItem.objects
         .values(
@@ -54,7 +55,7 @@ def get_top_products(limit=10):
     )
 
 
-def get_category_report():
+def get_category_report() -> QuerySet:
     return (
         OrderItem.objects
         .values(

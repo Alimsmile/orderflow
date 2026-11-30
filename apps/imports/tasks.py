@@ -9,23 +9,23 @@ from .services.validators import validate_columns, validate_rows
 
 
 @shared_task
-def process_import_batch(batch_id):
+def process_import_batch(batch_id: int) -> None:
     from .services.import_service import ImportService
 
+    updated = ImportBatch.objects.filter(
+        id=batch_id,
+        status=ImportBatch.Status.PENDING,
+    ).update(
+        status=ImportBatch.Status.PROCESSING,
+        updated_at=timezone.now(),
+    )
+
+    if not updated:
+        return
+
+    batch = ImportBatch.objects.get(id=batch_id)
+
     try:
-        updated = ImportBatch.objects.filter(
-            id=batch_id,
-            status=ImportBatch.Status.PENDING,
-        ).update(
-            status=ImportBatch.Status.PROCESSING,
-            updated_at=timezone.now(),
-        )
-
-        if not updated:
-            return
-
-        batch = ImportBatch.objects.get(id=batch_id)
-
         # Чтение файла
         with batch.file.open("rb") as file:
             headers, rows = parse_excel(file)

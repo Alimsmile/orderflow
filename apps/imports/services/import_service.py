@@ -1,6 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 
+from django.core.files import File
 from django.db import IntegrityError, transaction
 from django.db.models import DecimalField, F, Sum
 from django.db.models.functions import Coalesce
@@ -21,7 +22,7 @@ from apps.imports.exceptions import IdempotencyConflictError
 class ImportService:
 
     @staticmethod
-    def _get_existing_batch(idempotency_key, file_hash):
+    def _get_existing_batch(idempotency_key: str, file_hash: str) -> ImportBatch | None:
         batch = ImportBatch.objects.filter(
             idempotency_key=idempotency_key
         ).first()
@@ -37,7 +38,7 @@ class ImportService:
         return batch
 
     @staticmethod
-    def create_import(file, idempotency_key):
+    def create_import(file: File, idempotency_key: str) -> tuple[ImportBatch, bool]:
         file_hash = calculate_file_hash(file)
 
         existing_batch = ImportService._get_existing_batch(
