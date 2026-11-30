@@ -38,7 +38,24 @@ class ExcelImportSerializer(serializers.Serializer):
         return value
 
 
+class IdempotencyKeySerializer(serializers.Serializer):
+    idempotency_key = serializers.CharField(
+        max_length=255,
+        allow_blank=False,
+        trim_whitespace=True,
+    )
+
+
 class ImportBatchSerializer(serializers.ModelSerializer):
     class Meta:
         model = ImportBatch
-        fields = "__all__"
+        fields = (
+            "id",
+            "file_name",
+            "status",
+            "total_rows",
+            "imported_rows",
+            "created_at",
+            "updated_at",
+            "completed_at",
+        )

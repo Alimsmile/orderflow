@@ -6,7 +6,7 @@ from rest_framework.viewsets import ReadOnlyModelViewSet
 
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiTypes
 
-from .serializers import ExcelImportSerializer
+from .serializers import ExcelImportSerializer, IdempotencyKeySerializer
 from .services.import_service import ImportService
 
 from apps.imports.models import ImportBatch
@@ -34,18 +34,19 @@ class ExcelImportView(APIView):
                 type=OpenApiTypes.STR,
                 location=OpenApiParameter.HEADER,
                 required=True,
-                description='Уникальный ключ запроса для предотвращения повторной обработки.',
+                description=(
+                    'Уникальный ключ длиной до 255 символов. Повторный '
+                    'запрос с тем же ключом и файлом не создаёт новый импорт.'
+                ),
             ),
         ],
     )
     def post(self, request):
-        idempotency_key = request.headers.get('Idempotency-Key')
-
-        if not idempotency_key:
-            return Response(
-                {'error': 'Idempotency-Key header is required'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        key_serializer = IdempotencyKeySerializer(data={
+            "idempotency_key": request.headers.get("Idempotency-Key"),
+        })
+        key_serializer.is_valid(raise_exception=True)
+        idempotency_key = key_serializer.validated_data["idempotency_key"]
 
         serializer = ExcelImportSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
