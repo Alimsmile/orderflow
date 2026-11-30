@@ -7,30 +7,32 @@ from drf_spectacular.views import (
 )
 
 
+v1_patterns = [
+    path(
+        "imports/",
+        include(("apps.imports.urls", "imports"), namespace="imports"),
+    ),
+    path(
+        "catalog/",
+        include(("apps.catalog.urls", "catalog"), namespace="catalog"),
+    ),
+    path(
+        "customers/",
+        include(("apps.customers.urls", "customers"), namespace="customers"),
+    ),
+    path(
+        "orders/",
+        include(("apps.orders.urls", "orders"), namespace="orders"),
+    ),
+    path(
+        "analytics/",
+        include(("apps.analytics.urls", "analytics"), namespace="analytics"),
+    ),
+]
+
 urlpatterns = [
     path("admin/", admin.site.urls),
-
-    # API v1
-    path(
-        "api/v1/imports/",
-        include(("apps.imports.urls", "imports"), namespace="v1"),
-    ),
-    path(
-        "api/v1/catalog/",
-        include(("apps.catalog.urls", "catalog"), namespace="v1"),
-    ),
-    path(
-        "api/v1/customers/",
-        include(("apps.customers.urls", "customers"), namespace="v1"),
-    ),
-    path(
-        "api/v1/orders/",
-        include(("apps.orders.urls", "orders"), namespace="v1"),
-    ),
-    path(
-        "api/v1/analytics/",
-        include(("apps.analytics.urls", "analytics"), namespace="v1"),
-    ),
+    path("api/v1/", include((v1_patterns, "v1"), namespace="v1")),
 
     # Swagger UI
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
